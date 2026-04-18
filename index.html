@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Roguelike</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+
+        <!-- ==================== TELA INICIAL ==================== -->
+        <div id="start-screen" class="screen">
+            <h1 class="game-title">SNAKE</h1>
+            <p class="game-subtitle">ROGUELIKE EDITION</p>
+            <div class="coin-display">
+                <span class="coin-icon">🪙</span>
+                <span id="total-coins">0</span> moedas
+            </div>
+            <div class="btn-group">
+                <button id="start-btn" class="btn btn-primary">▶ JOGAR</button>
+                <button id="shop-btn" class="btn btn-secondary">🏪 LOJA</button>
+                <button id="ach-btn" class="btn btn-secondary">🏆 CONQUISTAS</button>
+            </div>
+            <p class="hint-text">Use ← → ↑ ↓ ou WASD para mover</p>
+        </div>
+
+        <!-- ==================== CONQUISTAS ==================== -->
+        <div id="achievements-screen" class="screen hidden">
+            <h2 class="screen-title">CONQUISTAS</h2>
+            <div id="ach-grid" class="ach-grid"></div>
+            <button id="ach-back-btn" class="btn btn-secondary">← VOLTAR</button>
+        </div>
+
+        <!--  LOJA  -->
+        <div id="shop-screen" class="screen hidden">
+            <h2 class="screen-title">LOJA DE SKINS</h2>
+            <div class="coin-display">
+                <span class="coin-icon">🪙</span>
+                <span id="shop-coins">0</span> moedas disponíveis
+            </div>
+            <div id="skin-grid" class="skin-grid"></div>
+            <button id="shop-back-btn" class="btn btn-secondary">← VOLTAR</button>
+        </div>
+
+        <!-- ==================== TELA DE JOGO ==================== -->
+        <div id="game-screen" class="screen hidden">
+
+            <!-- HUD superior -->
+            <div class="hud">
+                <div class="hud-item">
+                    <span class="hud-label">PONTOS</span>
+                    <span id="score" class="hud-value">0</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">LEVEL</span>
+                    <span id="level" class="hud-value accent-blue">1</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">RECORDE</span>
+                    <span id="highscore" class="hud-value accent-gold">0</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">MOEDAS</span>
+                    <span id="coins" class="hud-value accent-coin">0</span>
+                </div>
+            </div>
+
+            <!-- Barra de progresso / boss HP -->
+            <div class="progress-container">
+                <div class="progress-meta">
+                    <span id="progress-label" class="progress-label">PRÓXIMO LEVEL</span>
+                    <span id="progress-text" class="progress-fraction">0 / 5</span>
+                </div>
+                <div class="progress-bar-track">
+                    <div id="progress-bar" class="progress-bar-fill"></div>
+                </div>
+            </div>
+
+            <!-- Canvas do jogo -->
+            <canvas id="gameCanvas"></canvas>
+
+        </div>
+
+        <!-- ==================== ESCOLHA DE UPGRADE ==================== -->
+        <div id="upgrade-screen" class="screen hidden">
+            <div class="levelup-badge">LEVEL UP!</div>
+            <h2 class="screen-title">ESCOLHA UM UPGRADE</h2>
+            <p class="upgrade-subtitle">Selecione 1 de 3 poderes para continuar</p>
+            <div id="upgrade-options" class="upgrade-grid"></div>
+        </div>
+
+        <!-- ==================== GAME OVER ==================== -->
+        <div id="gameover-screen" class="screen hidden">
+            <h2 class="screen-title gameover-title">GAME OVER</h2>
+            <div class="stats-card">
+                <div class="stat-row">
+                    <span class="stat-label">Pontuação final</span>
+                    <span id="final-score" class="stat-value">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Level atingido</span>
+                    <span id="final-level" class="stat-value">1</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Moedas coletadas</span>
+                    <span id="final-coins" class="stat-value accent-coin">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Recorde</span>
+                    <span id="final-highscore" class="stat-value accent-gold">0</span>
+                </div>
+            </div>
+            <div class="btn-group">
+                <button id="restart-btn" class="btn btn-primary">↺ JOGAR NOVAMENTE</button>
+                <button id="menu-btn" class="btn btn-secondary">⌂ MENU</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
